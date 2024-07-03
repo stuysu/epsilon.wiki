@@ -15,6 +15,6 @@ There's a lot more reasons as to why we decided to make a new app rather than bu
 It's very easy to hop onto this project and create features.
 
 Links to other wikis
-[Frontend](Frontend)
+- [Frontend](Frontend)
 
 Happy developing!
