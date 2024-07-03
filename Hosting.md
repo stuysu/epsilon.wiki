@@ -1,0 +1,34 @@
+# Hosting
+
+You should probably read through this tutorial first because it teaches you how supabase works locally
+- https://supabase.com/docs/guides/self-hosting/docker
+
+It works the same locally and on the digital ocean server because we use docker, which you should be familiar with as well. It is probably appropriate to note here that you should familiarize yourself with docker containers, docker compose, volumes, etc.
+
+Also, if you're running windows, do yourself a service and download WSL (windows linux subsystem), which allows you to run a linux operating system within your windows. It is extremely easy to set up and won't interfere with your computer at all (it is essentially just a terminal). 
+
+We host our frontend on netlify, there is automatic deployment with some environment variables so you probably don't ever need to touch that unless you want to add environment variables to the frontend.
+
+The backend is hosted on digital ocean, it is essentially just the same supabase docker containers you would host locally, but this time on the server. 
+
+Supabase is stored at `/srv/supabase/supabase` (slash infront of it because it is based on the root directory). 
+
+Then, you cd into the folder called docker and run `docker compose up -d`. -d meaning detached or else it will run in the current terminal. 
+
+It will create a bunch of containers and that's basically it, you can access it at "https://base.stuysu.org/". If you want to stop it to close it or so you can restart the process, you type `docker compose down`. And that's it! Everything else is taken care of.
+
+Edge functions are stored at `/srv/supabase/supabase/docker/volumes/functions`. The functions directory is a git repo that is an up to date version of the edge functions repository. We have an HTTP webhook server located at `/srv/webhook-updater` that listens for webhook push events sent from github and if it gets anything, it runs `git pull` in the functions repo. This was set up using [this](https://www.digitalocean.com/community/tutorials/how-to-use-node-js-and-github-webhooks-to-keep-remote-projects-in-sync) tutorial.
+
+## Docker compose and .env
+
+Before you run supabase, you'll also have to set up some environment variables and edit the docker-compose file. There will be instructions in the [epsilon-database](https://github.com/stuysu/epsilon-database) repo as to what environment variables you need. In addition to setting these environment variables in the .env file, you need to pass them into docker-compose.yml. docker-compose.yml contains the instructions to set up the docker containers for all services. For example, if you create a variable called API_KEY=BANANA in the .env file, you need to add it to the environment variables underneath supabase-edge-functions if you want that environment variable to be available when working with edge functions.
+
+## Local Hosting
+
+If you want to run it locally, you need to essentially set up the environment and docker containers the same exact way (the beauty of docker, it's the same on every computer).
+
+If you didn't listen to the wiki and skipped through the very first link mentioned, I'm here to remind you again, because that is exactly how supabase is set up locally, in production, everywhere.
+https://supabase.com/docs/guides/self-hosting/docker
+
+Follow these steps. Adjust the environment and docker compose file accordingly. In addition, make sure to add the epsilon-functions repository as the remote inside of `docker/volumes/functions` so that your edge functions folder can act as a local repo for the epsilon-functions edge function repository.
+
