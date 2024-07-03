@@ -17,5 +17,6 @@ It's very easy to hop onto this project and create features.
 Links to other wikis
 - [Frontend](Frontend)
 - [Backend](Backend)
+- [Hosting](Hosting)
 
 Happy developing!
