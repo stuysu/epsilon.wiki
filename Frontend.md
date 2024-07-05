@@ -139,8 +139,8 @@ complicated features.
 If you don't want to run your own backend, and you want to run a localhost:3000 react server that uses the production database, you need to sign in via the console. If you try to sign in using the sign in with google button, the production database will just send you back to the production frontend instead of your development frontend.
 
 Steps
-- Step 0: first change the REACT_APP_SUPABASE_URL to "https://base.stuysu.org/" and the anon key to "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogImFub24iLAogICJpc3MiOiAic3VwYWJhc2UiLAogICJpYXQiOiAxNzEzNDk5MjAwLAogICJleHAiOiAxODcxMjY1NjAwCn0.2oxGEWstIVA-SvFiq3Ebavd5LDEXIkmqtjTnDBQe0tw" in your development environment (make sure not to push these changes to the github)
+- Step 0: Change the `REACT_APP_SUPABASE_URL` to `https://base.stuysu.org/` and the `REACT_APP_SUPABASE_ANON_KEY` to `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE` in your development environment (make sure not to commit these changes in Git - consider editing your environment variables using your IDE, and only edit `constants.ts` as a last resort).
 - Step 1: Go to the production website https://epsilon.stuysu.org/ and sign in with the account you want to log in with.
-- Step 2: Open up the console via inspect element, then go to > Application (top navbar of console), and on the side bar go to > Local Storage
+- Step 2: Open [Developer Tools](https://www.geeksforgeeks.org/browser-developer-tools/), Chrome-like browsers should go to the `Application` tab via the top bar, then go to `Local Storage` on the side bar.
 - Step 3: Within Local storage, there should be a key called "sb-base-auth-token" and a value for that key. Copy that key-value pair into the Local Storage of the development website.
 - Step 4: Refresh the page, you should be signed in!
