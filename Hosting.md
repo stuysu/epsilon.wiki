@@ -33,5 +33,5 @@ https://supabase.com/docs/guides/self-hosting/docker
 Follow these steps. Adjust the environment and docker compose file accordingly. In addition, make sure to add the epsilon-functions repository as the remote inside of `docker/volumes/functions` so that your edge functions folder can act as a local repo for the epsilon-functions edge function repository.
 
 ### Configuring the Database
-To set up your Supabase database with the current schema and database functions, execute all the `.sql` files in the [Epsilon Database](https://github.com/stuysu/epsilon-database) repository, in numbered order, via the SQL query menu. (Hint: `cat *.sql` in most shells will allow you to copy all the SQL code in one operation).
+To set up your Supabase database with the current schema and database functions, execute all numbered `.sql` files in the [Epsilon Database](https://github.com/stuysu/epsilon-database) repository, in numbered order, via the SQL query menu. (Hint: `cat *.sql` in most shells will allow you to copy all the SQL code in one operation).
 
