@@ -134,12 +134,13 @@ We also have database functions, which are functions in our postgres database th
 Interacting with the database is truly self explanatory! Just observe how we do it before! It is almost as if you are interacting with local files on your computer. If you only end up using the 4 operations listed above, you don't even need to touch the backend at all while being able to make
 complicated features.
 
+If you *do* have to edit the backend, make sure to set the `REACT_APP_SUPABASE_URL` and the `REACT_APP_SUPABASE_ANON_KEY` environment variables in your IDE to point towards the development Supabase instance. **Never** commit these changes, you may only edit `constants.ts` as a last resort.
+
 ## DEVELOPING USING PRODUCTION DATABASE
 
 If you don't want to run your own backend, and you want to run a localhost:3000 react server that uses the production database, you need to sign in via the console. If you try to sign in using the sign in with google button, the production database will just send you back to the production frontend instead of your development frontend.
 
 Steps
-- Step 0: Change the `REACT_APP_SUPABASE_URL` to `https://base.stuysu.org/` and the `REACT_APP_SUPABASE_ANON_KEY` to `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE` in your development environment (make sure not to commit these changes in Git - consider editing your environment variables using your IDE, and only edit `constants.ts` as a last resort).
 - Step 1: Go to the production website https://epsilon.stuysu.org/ and sign in with the account you want to log in with.
 - Step 2: Open the developer console on the production site. Enter the command `window.localStorage.getItem("sb-base-auth-token")` to grab your user authentication token (WITH the quotes on the outside).
 - Step 3: Switch back to your development site. Enter the command `window.localStorage.setItem("sb-base-auth-token", <TOKEN>)`, with `<TOKEN>` being replaced by the text. (You may have to paste with Ctrl-SHIFT-V in order to prevent the console from automatically escaping any quotes).
