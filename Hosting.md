@@ -32,3 +32,16 @@ https://supabase.com/docs/guides/self-hosting/docker
 
 Follow these steps. Adjust the environment and docker compose file accordingly. In addition, make sure to add the epsilon-functions repository as the remote inside of `docker/volumes/functions` so that your edge functions folder can act as a local repo for the epsilon-functions edge function repository.
 
+## Email Services
+If you wish to enable email services, add the following environment variables to the `functions:` service:
+```
+      NODEMAILER_EMAIL: ${NODEMAILER_EMAIL}
+      NODEMAILER_FROM: ${NODEMAILER_FROM}
+      NODEMAILER_PASSWORD: ${NODEMAILER_PASSWORD}
+      NODEMAILER_HOST: ${NODEMAILER_HOST}
+      NODEMAILER_PORT: ${NODEMAILER_PORT}
+      NODEMAILER_SECURE: ${NODEMAILER_SECURE}
+      SITE_URL: ${SITE_URL}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+```
