@@ -122,6 +122,9 @@ to fetch the context.
 
 We use React MUI and a theme provider. If you aren't doing massive theme changes, you probably don't need to worry about this. You can use React MUI components and they will color automatically. It would be good to learn about React MUI though. It basically comes with a bunch of prebuilt components that we use. For CSS, we use inline CSS styles. We sacrifice a bit of performance for a developer experience that is more modular and independent of other people.
 
+Starting with our UI Revamp, we will be using Radix UI for which docs can be found here: https://www.radix-ui.com/themes/docs/overview/getting-started
+For imported image textures <30KB, they are to be placed in the textures folder; for images >30KB or icons, they are to be placed in the public folder. We are rolling out changes incrementally, based on pages.
+
 ## Interacting with the database
 
 To interact with the database, import supabase from `src/supabaseClient.ts`.
