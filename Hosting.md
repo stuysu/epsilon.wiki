@@ -32,6 +32,13 @@ https://supabase.com/docs/guides/self-hosting/docker
 
 Follow these steps. Adjust the environment and docker compose file accordingly. In addition, make sure to add the epsilon-functions repository as the remote inside of `docker/volumes/functions` so that your edge functions folder can act as a local repo for the epsilon-functions edge function repository.
 
+### Updating
+To update your Supabase instance, first take a backup of the instance (i.e. copy the `docker` folder), then `git stash` your changes (i.e. config variables), and run `git pull` to update to the latest commit. `git stash apply` to re-apply your changes, fix any merge conflicts.
+
+Run a diff between `.env` and `.env.example` to ensure that no environment variables are missing.
+
+Then run `docker compose up -d` once more.
+
 ## Email Services
 If you wish to enable email services, add the following environment variables to the `functions:` service:
 ```
