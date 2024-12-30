@@ -55,7 +55,7 @@ If you wish to enable email services, add the following environment variables to
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
 ```
 
-# Self-Hosting for Windows Users [GUIDE WORK IN PROGRESS]
+# Epsilon and Database Self-Hosting for Windows Users
 
 ## Step 1: Initial Supabase Installation
 Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
