@@ -109,4 +109,4 @@ When you're done developing, you should safely shut down your local version of E
 In the `Run and Debug` tab of VSCode, click the arrow to the right of the run button (green triangle) and switch to Launch via NPM.
 ![image](https://github.com/user-attachments/assets/a73441e7-4476-404e-8c08-7c33cc88eb52)
 
-After that, retry Step 4.
+After that, retry [Step 4](https://github.com/stuysu/epsilon/wiki/Hosting#step-4-running-epsilon-locally).
