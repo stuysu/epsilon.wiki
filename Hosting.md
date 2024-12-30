@@ -9,9 +9,9 @@ Also, if you're running windows, do yourself a service and download WSL (windows
 
 We host our frontend on netlify, there is automatic deployment with some environment variables so you probably don't ever need to touch that unless you want to add environment variables to the frontend.
 
-The backend is hosted on digital ocean, it is essentially just the same supabase docker containers you would host locally, but this time on the server. 
+The backend is hosted on a DigitalOcean server, using the same Docker containers you would host locally (see next sections), but on the remote server. 
 
-Supabase is stored at `/srv/supabase/supabase` (slash infront of it because it is based on the root directory). 
+On the DO server, Supabase is stored at `/srv/supabase/supabase` (slash infront of it because it is based on the root directory). 
 
 Then, you cd into the folder called docker and run `docker compose up -d`. -d meaning detached or else it will run in the current terminal. 
 
