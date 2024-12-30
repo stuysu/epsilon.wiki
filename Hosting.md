@@ -52,3 +52,7 @@ If you wish to enable email services, add the following environment variables to
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
 ```
+
+# Self-Hosting for Windows Users [GUIDE WORK IN PROGRESS]
+## Step 1: Supabase Installation and Setup
+Install Git Bash and Docker Desktop if you haven't already. In a git bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
