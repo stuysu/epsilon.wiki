@@ -56,7 +56,16 @@ If you wish to enable email services, add the following environment variables to
 # Self-Hosting for Windows Users [GUIDE WORK IN PROGRESS]
 
 ## Step 1: Initial Supabase Installation
-Install Git Bash and Docker Desktop if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
+Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
 
 ## Step 2: Supabase Setup
-Login to Supabase at `http://localhost:8000/`, and navigate to the SQL editor page. Make a copy of the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Make a copy of the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+
+## Step 3: Linking Epsilon to Supabase
+Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in VSCode and go to the Run and Debug tab. Click on `create a launch.json file` above the `JavaScript Debug Terminal` button and select Node.js as the debugger. Click on `Add Configuration...` in the bottom right and select `{}  Node.js: Launch via npm`. Add the following line so your code looks like this:
+```
+"envFile": "${workspaceFolder}/.env.local",
+```
+
+![image](https://github.com/user-attachments/assets/b1a9d513-358c-4a09-ad20-efff63f9b15c)
+
