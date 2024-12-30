@@ -60,8 +60,31 @@ If you wish to enable email services, add the following environment variables to
 ## Step 1: Initial Supabase Installation
 Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
 
-## Step 2: Supabase Setup
+## Step 2A: Supabase Setup
 Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Make a copy of the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+
+## Step 2B: Google Authentication Setup (Optional)
+If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `\supabase\docker` and add the following under the `environment:` section (at line 101):
+```
+      # Enable Google login
+      GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${ENABLE_GOOGLE_SIGNUP}
+      GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOTRUE_EXTERNAL_GOOGLE_SECRET: ${GOOGLE_CLIENT_SECRET}
+      GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: ${AUTH_REDIRECT}
+```
+
+Before you proceed, you'll need to create a google client ID and secret. To do so, head to https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid and follow the instructions under the `Get your Google API client ID`. For `Authorized Javascript origins` use `http://localhost:3000` and for `Authorized redirect URLs` use `http://localhost:8000/auth/v1/callback`. The google client ID and secret are listed in the `Client secrets` section.
+
+Then, in the `.env` file in `\supabase\docker` add the following at the very bottom, replacing `<YOUR CLIENT ID>` and `<YOUR CLIENT SECRET>` with the ones you got just now:
+```
+# Google Auth Settings
+ENABLE_GOOGLE_SIGNUP=true
+GOOGLE_CLIENT_ID=<YOUR CLIENT ID>
+GOOGLE_CLIENT_SECRET=<YOUR CLIENT SECRET>
+AUTH_REDIRECT=http://localhost:8000/auth/v1/callback
+```
+
+Next, in your local Supabase instance (https://localhost:8000 if using default settings) go to the `Table Editor` section, click on the `Users` section, and click on the green `Insert` button, then `Insert row`. Add your information, and in the `Email` section, add whatever email you wish to log in with. 
 
 ## Step 3: Linking Epsilon to Supabase
 Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in VSCode and go to the Run and Debug tab. Click on `create a launch.json file` above the `JavaScript Debug Terminal` button and select Node.js as the debugger. Click on `Add Configuration...` in the bottom right and select `{}  Node.js: Launch via npm`. Replace the code with the following:
@@ -91,15 +114,15 @@ Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in
 }
 ```
 
-After that, create a file in your repository and name it `.env.local`. Paste the following into it, replacing `<YOUR KEY HERE>` with the SUPABASE_ANON_KEY in the [constants.ts file of the remote repository](https://github.com/stuysu/epsilon/blob/main/src/constants.ts):
+After that, create a file in your repository and name it `.env.local`. Paste the following into it, replacing `<YOUR KEY HERE>` with the ANON_KEY in the `.env` file located in `\supabase\docker`:
 ```
 REACT_APP_PUBLIC_URL=http://localhost:3000
 REACT_APP_SUPABASE_URL=http://localhost:8000
 REACT_APP_SUPABASE_ANON_KEY=<YOUR KEY HERE>
 ```
 
-## Step 4: Running Epsilon locally
-Go to the `Run` tab at the top of VSCode and select `Run Without Debugging`. It is recommended that you go to VSCode's `DEBUG CONSOLE` to view updates. If all goes well, you should be all set, and can access a locally-hosted version of Epsilon linked to your local Supabase database at http://localhost:3000 !
+## Step 4: Running Epsilon + Supabase locally
+Run `docker compose restart` in the Git Bash terminal used in [Step 1](https://github.com/stuysu/epsilon/wiki/Hosting#step-1-initial-supabase-installation) or a Git Bash terminal cd'd to the same location. Then go to the `Run` tab at the top of VSCode and select `Run Without Debugging`. It is recommended that you go to VSCode's `DEBUG CONSOLE` to view updates. If all goes well, you should be all set, and can access a locally-hosted version of Epsilon linked to your local Supabase database at http://localhost:3000 !
 
 ## Step 5: Shutting down
 When you're done developing, you should safely shut down your local version of Epsilon and Supabase. To do so, first go into VSCode's `Run` tab and click `Stop Debugging`. In the Git Bash terminal used in [Step 1](https://github.com/stuysu/epsilon/wiki/Hosting#step-1-initial-supabase-installation) or a Git Bash terminal cd'd to the same location, run `docker compose down` to safely shut down Supabase. Finally, make sure to fully quit Docker Desktop (you can do this through the `Quit Docker Desktop` option upon right-clicking the Docker Desktop tray icon), which will also shut down the Docker Engine.
