@@ -62,10 +62,46 @@ Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https:/
 Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Make a copy of the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
 
 ## Step 3: Linking Epsilon to Supabase
-Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in VSCode and go to the Run and Debug tab. Click on `create a launch.json file` above the `JavaScript Debug Terminal` button and select Node.js as the debugger. Click on `Add Configuration...` in the bottom right and select `{}  Node.js: Launch via npm`. Add the following line so your code looks like this:
+Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in VSCode and go to the Run and Debug tab. Click on `create a launch.json file` above the `JavaScript Debug Terminal` button and select Node.js as the debugger. Click on `Add Configuration...` in the bottom right and select `{}  Node.js: Launch via npm`. Replace the code with the following:
 ```
-"envFile": "${workspaceFolder}/.env.local",
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch via NPM",
+            "request": "launch",
+            "runtimeArgs": ["run", "start"],
+            "runtimeExecutable": "npm",
+            "skipFiles": ["<node_internals>/**"],
+            "type": "node",
+            "envFile": "${workspaceFolder}/.env.local"
+        },
+        
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Launch Program",
+            "skipFiles": ["<node_internals>/**"],
+            "program": "${file}",
+            "outFiles": ["${workspaceFolder}/**/*.js"]
+        }
+    ]
+}
 ```
 
-![image](https://github.com/user-attachments/assets/b1a9d513-358c-4a09-ad20-efff63f9b15c)
+After that, create a file in your repository and name it `.env.local`. Paste the following into it, replacing <YOUR KEY HERE> with the key in the [constants.ts file of the remote repository](https://github.com/stuysu/epsilon/blob/main/src/constants.ts):
+```
+REACT_APP_PUBLIC_URL=http://localhost:3000
+REACT_APP_SUPABASE_URL=http://localhost:8000
+REACT_APP_SUPABASE_ANON_KEY=<YOUR KEY HERE>
+```
 
+## Step 4: Running Epsilon locally
+Go to the `Run` tab at the top of VSCode and select `Run Without Debugging`. It is recommended that you go to VSCode's `DEBUG CONSOLE` to view updates. If all goes well, you should be all set, and can access a locally-hosted version of Epsilon linked to your local Supabase database at http://localhost:3000 !
+
+## Troubleshooting
+* `DEBUG CONSOLE` only outputs `.\.vscode\launch.json` then stops, or syntax errors appear
+In the `Run and Debug` tab of VSCode, click the arrow to the right of the run button (green triangle) and switch to Launch via NPM.
+![image](https://github.com/user-attachments/assets/a73441e7-4476-404e-8c08-7c33cc88eb52)
+
+After that, retry Step 4.
