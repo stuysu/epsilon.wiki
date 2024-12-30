@@ -91,7 +91,7 @@ Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in
 }
 ```
 
-After that, create a file in your repository and name it `.env.local`. Paste the following into it, replacing <YOUR KEY HERE> with the key in the [constants.ts file of the remote repository](https://github.com/stuysu/epsilon/blob/main/src/constants.ts):
+After that, create a file in your repository and name it `.env.local`. Paste the following into it, replacing `<YOUR KEY HERE>` with the key in the [constants.ts file of the remote repository](https://github.com/stuysu/epsilon/blob/main/src/constants.ts):
 ```
 REACT_APP_PUBLIC_URL=http://localhost:3000
 REACT_APP_SUPABASE_URL=http://localhost:8000
