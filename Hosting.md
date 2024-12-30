@@ -1,6 +1,6 @@
 # Hosting
 
-**IF YOU ARE USING WINDOWS, SKIP TO THE SELF-HOSTING FOR WINDOWS USERS SECTION**
+⚠️**IF YOU ARE USING WINDOWS, SKIP TO THE SELF-HOSTING FOR WINDOWS USERS SECTION**⚠️
 
 You should probably read through this tutorial first because it teaches you how supabase works locally
 - https://supabase.com/docs/guides/self-hosting/docker
