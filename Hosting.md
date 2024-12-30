@@ -102,7 +102,7 @@ REACT_APP_SUPABASE_ANON_KEY=<YOUR KEY HERE>
 Go to the `Run` tab at the top of VSCode and select `Run Without Debugging`. It is recommended that you go to VSCode's `DEBUG CONSOLE` to view updates. If all goes well, you should be all set, and can access a locally-hosted version of Epsilon linked to your local Supabase database at http://localhost:3000 !
 
 ## Step 5: Shutting down
-When you're done developing, you should safely shut down your local version of Epsilon and Supabase. To do so, first go into VSCode's `Run` tab and click `Stop Debugging`. In the Git Bash terminal used in Step 1 or a Git Bash terminal cd'd to the same location, run `docker compose down` to safely shut down Supabase. Finally, make sure to fully quit Docker Desktop (you can do this through the `Quit Docker Desktop` option upon right-clicking the Docker Desktop tray icon), which will also shut down the Docker Engine.
+When you're done developing, you should safely shut down your local version of Epsilon and Supabase. To do so, first go into VSCode's `Run` tab and click `Stop Debugging`. In the Git Bash terminal used in [Step 1](https://github.com/stuysu/epsilon/wiki/Hosting#step-1-initial-supabase-installation) or a Git Bash terminal cd'd to the same location, run `docker compose down` to safely shut down Supabase. Finally, make sure to fully quit Docker Desktop (you can do this through the `Quit Docker Desktop` option upon right-clicking the Docker Desktop tray icon), which will also shut down the Docker Engine.
 
 ## Troubleshooting
 * `DEBUG CONSOLE` only outputs `.\.vscode\launch.json` then stops, or syntax errors appear
