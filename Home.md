@@ -12,7 +12,7 @@ and various other smaller, but useful libraries. The goal when making this proje
 There's many other reasons as to why we decided to make a new app rather than build on top of existing ones, but that'll be for another page. 
 
 ## Getting Started
-To get started as a new developer, click [here](Epsilon-Front%E2%80%90End).
+To get started as a new developer, click [here](frontend).
 
 ## Other Wikis
 - [Backend](Backend)
