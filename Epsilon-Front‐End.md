@@ -16,7 +16,7 @@ Before you start, ensure you have the following installed:
 * **Node.js** in an active LTS release (≥16). Supabase’s JavaScript client only supports active LTS Node versions.
 * **npm** (ships with Node) or **yarn**. The repository uses npm by default; yarn works but always check consistency.
 * **Git** for version control.
-* An editor with TypeScript support. [VS Code](https://code.visualstudio.com/) is recommended with the Prettier and ESLint extensions.
+* An editor with TypeScript support. [WebStorm](https://www.jetbrains.com/webstorm/) is recommended as it is easy to use and has a suite of integrated development tools.
 
 ## Getting started
 
