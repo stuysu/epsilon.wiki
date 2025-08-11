@@ -240,7 +240,7 @@ Organisation pages use a similar pattern with `OrgContext`.  The `OrgRouter` set
 
 ## Design
 
-Epsilon uses a combination of **Material UI** (MUI), **Tailwind** utility classes and a few custom classes for subtle effects.  Here are the key points:
+Epsilon uses a combination of **MUI**, **Tailwind** utility classes and a few custom classes for subtle effects.  Here are the key points:
 
 * **Theme** – The MUI theme is defined in `ThemeProvider`.  Colours, typography and some component styles (Dialogs, DialogActions) are customised.  For example, the palette uses `#111111` for backgrounds in dark mode and `#cdcdcd` in light mode, while typography uses the “Inter” variable font and “Neue Haas Grotesk Display” for headings.  Use MUI components whenever possible to inherit these styles.  You can access the theme with `const theme = useTheme();` in your components.
 * **Tailwind** – The project is configured with Tailwind (`tailwind.config.js`).  Tailwind classes are used mainly for spacing, responsive layouts and backgrounds.  Only `public/**` and `src/**/*.{js,jsx,ts,tsx}` are scanned for classes.  When adding new classes, prefer semantic MUI props (e.g. `padding`, `margin`) and only fall back to Tailwind when necessary.
@@ -249,7 +249,7 @@ Epsilon uses a combination of **Material UI** (MUI), **Tailwind** utility class
 
 ### New design system
 
-Historically, Epsilon has relied heavily on **Material UI (MUI)** components.  MUI provided a quick way to prototype pages and comes with a rich set of form controls, buttons and dialogs.  However, this approach has caused several issues:
+Historically, Epsilon has relied heavily on Material UI components.  MUI provided a quick way to prototype pages and comes with a rich set of form controls, buttons and dialogs.  However, this approach has caused several issues:
 
 * **Multiple design systems** – As new pages were built from scratch post-redesign, we sometimes bypassed MUI and wrote bespoke components.  This has resulted in a patchwork of MUI‑styled widgets alongside custom HTML/CSS.  Maintaining consistent spacing, typography and colors across these different paradigms is difficult.
 * **Limited customization** – MUI theming works well for standard Material Design, but it is not designed for our new fully custom design system.  Overriding component styles often requires deep selectors and can produce unexpected side effects.  Once you customize one layer of the MUI theme, you frequently have to override nested elements as well, which becomes fragile and hard to test.
