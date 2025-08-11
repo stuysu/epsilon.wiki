@@ -1,4 +1,3 @@
-# Frontend
 The frontend is written entirely in typescript.
 
 Before you begin, you might want to familiarize yourself with the following:
