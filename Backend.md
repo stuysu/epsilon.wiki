@@ -1,6 +1,4 @@
-# Backend
-
-## Before you start:
+## Before you start
 - Be familiar with sql & [Postgresql](https://www.w3schools.com/postgresql/index.php)
 - Be familiar with [supabase database](https://supabase.com/docs/guides/database/overview)
 - Be familiar with supabase [database functions](https://supabase.com/docs/guides/database/functions)
