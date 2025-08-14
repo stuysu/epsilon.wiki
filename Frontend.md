@@ -244,7 +244,10 @@ Epsilon uses a combination of **Tailwind** for styling, **Radix Primitives** for
 
 ### New design system
 
-Historically, Epsilon has relied heavily on Material UI components.  MUI provided a quick way to prototype pages and comes with a rich set of form controls, buttons and dialogs.  However, this approach has caused several issues:
+> [!Tip]
+> Before you start reading this section, consider this story about [plumbing & MUI](https://medium.com/@alexponomarev/why-we-ditched-material-ui-for-the-long-haul-97677d708af4).
+
+Historically, Epsilon has relied heavily on Material UI components.  MUI provided a quick way to prototype pages and comes with a rich set of form controls, buttons and dialogs. However, this approach has caused several issues:
 
 * **Multiple design systems** – As new pages were built from scratch post-redesign, we sometimes bypassed MUI and wrote bespoke components.  This has resulted in a patchwork of MUI‑styled widgets alongside custom HTML/CSS.  Maintaining consistent spacing, typography and colors across these different paradigms is difficult.
 * **Limited customization** – MUI theming works well for standard Material Design, but it is not designed for our new fully custom design system.  Overriding component styles often requires deep selectors and can produce unexpected side effects.  Once you customize one layer of the MUI theme, you frequently have to override nested elements as well, which becomes fragile and hard to test.
@@ -283,6 +286,7 @@ The [Press Kit](https://github.com/willpill/Epsilon-Press-Kit/archive/refs/heads
 * **Responsive design** – We currently use MUI’s `useMediaQuery` hook to adapt layouts. As we phase out of MUI, you are strongly recommended to use Tailwind breakpoint targets.
 * **Semantics** – This is previously something we have not abided by. However, we should now try to adopt semantic HTML elements where possible. For example, we now put the `NavBar` in a `<nav>` element, and put `Post` in an `<article>` element.
 * **Color Accessibility** – Try to ensure that colors have sufficient contrast per WCAG AA guidelines.
+* Why is my theming behavior broken? With MUI, the theme is defined in `ThemeProvider`.  Colors, typography and some component styles (Dialogs, DialogActions) were individually customized. Be sure to migrate these components out.
 
 ### Design Tokens
 > [!Important]
@@ -290,10 +294,6 @@ The [Press Kit](https://github.com/willpill/Epsilon-Press-Kit/archive/refs/heads
 * **CSS Styles** – Global styles live in `src/styles/app.css`. Colors are designed carefully for both light and dark themes as variables. Typography is also defined here for each heading level and body text.
 * **Transition Animations** - These are located in `src/styles/transitions.css`. When adding new animations or page transitions, extend the transition file instead of inline styles.
 * **Tailwind Config** - `tailwind.config.js` defines our Tailwind styles. With our color palette, definition is provided from the CSS variables defined in `app.css`. For example, to use the `secondary layer` as background, simply affix the class `bg-layer-2`.
-
-
-> [!Tip]
-> Why is my theming behavior broken? With MUI, the theme is defined in `ThemeProvider`.  Colors, typography and some component styles (Dialogs, DialogActions) were individually customized. Be sure to migrate these components out.
 
 ## Forms and inputs
 
