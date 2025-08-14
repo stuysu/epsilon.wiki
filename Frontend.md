@@ -250,8 +250,9 @@ Epsilon uses a combination of **Tailwind** for styling, **Radix Primitives** for
 Historically, Epsilon has relied heavily on Material UI components.  MUI provided a quick way to prototype pages and comes with a rich set of form controls, buttons and dialogs. However, this approach has caused several issues:
 
 * **Multiple design systems** – As new pages were built from scratch post-redesign, we sometimes bypassed MUI and wrote bespoke components.  This has resulted in a patchwork of MUI‑styled widgets alongside custom HTML/CSS.  Maintaining consistent spacing, typography and colors across these different paradigms is difficult.
-* **Limited customization** – MUI theming works well for standard Material Design, but it is not designed for our new fully custom design system.  Overriding component styles often requires deep selectors and can produce unexpected side effects.  Once you customize one layer of the MUI theme, you frequently have to override nested elements as well, which becomes fragile and hard to test.
+* **Limited customization** – MUI theming works well for generic, standard Material Design, but it is not designed for our new fully custom design system.  Overriding component styles often requires deep selectors and can produce unexpected side effects.  Once you customize one layer of the MUI theme, you frequently have to override nested elements as well, which becomes fragile and hard to test.
 * **CSS overrides are error‑prone** – To achieve Epsilon’s distinct aesthetic we had to override many default MUI styles.  These overrides live in multiple CSS files and styled components, and small changes can easily break layouts or introduce regressions, especially when switching between dark and light modes.
+* **Huge Bundle Size** – Self explanatory. Radix Primitives is 93% smaller than the size of MUI.
 
 To address these problems the team is beginning to incrementally adopt [Radix UI primitives](https://www.radix-ui.com/primitives).  Radix provides low‑level, unstyled UI primitives such as dialogs, checkboxes and popovers.  These components are small, composable and accessible by default.
 
