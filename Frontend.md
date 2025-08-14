@@ -240,12 +240,7 @@ Organisation pages use a similar pattern with `OrgContext`.  The `OrgRouter` set
 
 ## Design
 
-Epsilon uses a combination of **MUI**, **Tailwind** utility classes and a few custom classes for subtle effects.  Here are the key points:
-
-* **Theme** – The MUI theme is defined in `ThemeProvider`.  Colours, typography and some component styles (Dialogs, DialogActions) are customised.  For example, the palette uses `#111111` for backgrounds in dark mode and `#cdcdcd` in light mode, while typography uses the “Inter” variable font and “Neue Haas Grotesk Display” for headings.  Use MUI components whenever possible to inherit these styles.  You can access the theme with `const theme = useTheme();` in your components.
-* **Tailwind** – The project is configured with Tailwind (`tailwind.config.js`).  Tailwind classes are used mainly for spacing, responsive layouts and backgrounds.  Only `public/**` and `src/**/*.{js,jsx,ts,tsx}` are scanned for classes.  When adding new classes, prefer semantic MUI props (e.g. `padding`, `margin`) and only fall back to Tailwind when necessary.
-* **Custom CSS** – Global styles live in `src/styles/app.css` and transition animations in `src/styles/transitions.css`.  When adding new animations or page transitions, extend these files instead of inline styles.
-* **Icons** – Icons are loaded from the [Boxicons](https://boxicons.com/) CDN (`bx bx-...` classes).  To add a new icon, find its class name on Boxicons and include `<i className='bx bx-icon-name'>`.
+Epsilon uses a combination of **Tailwind** for styling, **Radix Primitives** for base UI components, **CSS Variables** for theming, and a few custom classes for subtle effects. We also developed our own reusable components according to our new design system.
 
 ### New design system
 
@@ -255,11 +250,18 @@ Historically, Epsilon has relied heavily on Material UI components.  MUI provid
 * **Limited customization** – MUI theming works well for standard Material Design, but it is not designed for our new fully custom design system.  Overriding component styles often requires deep selectors and can produce unexpected side effects.  Once you customize one layer of the MUI theme, you frequently have to override nested elements as well, which becomes fragile and hard to test.
 * **CSS overrides are error‑prone** – To achieve Epsilon’s distinct aesthetic we had to override many default MUI styles.  These overrides live in multiple CSS files and styled components, and small changes can easily break layouts or introduce regressions, especially when switching between dark and light modes.
 
-To address these problems the team is beginning to incrementally adopt [Radix UI primitives](https://www.radix-ui.com/primitives).  Radix provides low‑level, unstyled UI primitives such as dialogs, checkboxes and popovers.  These components are small, composable and accessible by default.  By combining Radix primitives with our own styles, we avoid the heavy weight of a full component library and gain complete control over the look and feel.  The plan is to:
+To address these problems the team is beginning to incrementally adopt [Radix UI primitives](https://www.radix-ui.com/primitives).  Radix provides low‑level, unstyled UI primitives such as dialogs, checkboxes and popovers.  These components are small, composable and accessible by default.
+
+***
+
+By combining Radix primitives with our own styles, we avoid the heavy weight of a full component library and gain complete control over the look and feel.  The plan is to:
 
 1. **Abstract common patterns** – As our new design system stabilises, wrap frequently used layouts (such as the “block list” used to display organisation posts or members) into reusable components.  These will live in a new `src/components/design-system/` folder and expose props for content rather than direct styling.  This prevents duplicating chunks of CSS and makes it easier to update the design later.
-2. **Parametrise colours and metrics** – To support light mode, all colours and spacing values need to come from a central theme file.  A forthcoming update will move colour tokens into a separate configuration so components can pick `color.surface`, `color.primary` etc.  Switching the theme then becomes a matter of toggling a set of parameters rather than manually overriding classes.
-3. **Gradual migration** – There is no immediate need to remove MUI entirely.  Instead, start by replacing new components with Radix primitives and custom styles.  For existing MUI pages, avoid further deep customisation and use wrapper components to bridge the gap until the design system is fully in place.
+2. **Parametrise colours and metrics** – To support light mode, all colours and spacing values need to come from a central theme file. Switching the theme then becomes a matter of toggling a set of parameters rather than manually overriding classes.
+3. **Gradual migration** – There is no immediate need to remove MUI entirely.  Instead, start by replacing new components with Radix primitives and custom styles.
+
+> [!Tip]
+> Simply put, for existing MUI pages, avoid further deep customisation. When implementing new features, avoid using MUI. You may not know it, but you might just be using a `<Box>` instead of a `<section>`.
 
 This approach gives us the flexibility of building a **bespoke Epsilon design system** without rewriting the entire UI at once.  As you create new components, prefer Radix primitives and place shared styles in the design‑system directory.  When modifying legacy MUI components, document overrides and consider whether moving to a custom primitive would reduce complexity.
 
@@ -276,9 +278,22 @@ If you are unsure how to implement something, always ask the team first.
 The [Press Kit](https://github.com/willpill/Epsilon-Press-Kit/archive/refs/heads/main.zip) is available here, for guidelines on how to present the Epsilon wordmark, as well as wordmark downloads in multiple styles.
 
 ### Implementation Considerations
+* **Tailwind** – The project is configured with Tailwind (`tailwind.config.js`).  Tailwind classes are used for the bulk of the styling.  Only `public/**` and `src/**/*.{js,jsx,ts,tsx}` are scanned for classes.
+* **Icons** – Icons are loaded from the [Boxicons](https://boxicons.com/) CDN (`bx bx-...` classes).  To add a new icon, find its class name on Boxicons **v2** and include `<i className='bx bx-icon-name'>`.
 * **Responsive design** – We currently use MUI’s `useMediaQuery` hook to adapt layouts. As we phase out of MUI, you are strongly recommended to use Tailwind breakpoint targets.
-* **Semantics** – This is previously something we have not abided by. However, we should now try to adopt semantic HTML elements where possible. For example, try to put the `NavBar` in a `<nav>` element, and put `Post` in an `<article>` element.
-* **Color Accessibility** – Ensure that colors meet contrast per WCAG AA guidelines.
+* **Semantics** – This is previously something we have not abided by. However, we should now try to adopt semantic HTML elements where possible. For example, we now put the `NavBar` in a `<nav>` element, and put `Post` in an `<article>` element.
+* **Color Accessibility** – Try to ensure that colors have sufficient contrast per WCAG AA guidelines.
+
+### Design Tokens
+> [!Important]
+> Do not modify existing design tokens!
+* **CSS Styles** – Global styles live in `src/styles/app.css`. Colors are designed carefully for both light and dark themes as variables. Typography is also defined here for each heading level and body text.
+* **Transition Animations** - These are located in `src/styles/transitions.css`. When adding new animations or page transitions, extend the transition file instead of inline styles.
+* **Tailwind Config** - `tailwind.config.js` defines our Tailwind styles. With our color palette, definition is provided from the CSS variables defined in `app.css`. For example, to use the `secondary layer` as background, simply affix the class `bg-layer-2`.
+
+
+> [!Tip]
+> Why is my theming behavior broken? With MUI, the theme is defined in `ThemeProvider`.  Colors, typography and some component styles (Dialogs, DialogActions) were individually customized. Be sure to migrate these components out.
 
 ## Forms and inputs
 
