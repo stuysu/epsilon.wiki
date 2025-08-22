@@ -171,7 +171,7 @@ Global state is kept using React Contexts:
 
 | Context | Purpose |
 | --- | --- |
-| **ThemeContext** | Stores whether dark mode is enabled (`colorMode`) and exposes a `toggleColorMode` function.  The context is provided by `ThemeProvider`, which calls MUI’s `createTheme()` to generate a palette and typography.  Theme values (colours, fonts) are defined in `src/contexts/ThemeProvider.tsx`.  The dark palette uses near‑black backgrounds and desaturated greys, while the light palette uses muted greys to reduce contrast. |
+| **ThemeContext** | Manages application-wide theme state, allowing users to choose between light, dark, system, and high-contrast dark modes. It initializes the theme from localStorage to persist user preferences across sessions and applies changes to the DOM by setting data-theme and color-scheme. When the mode is set to system, it listens for operating system theme changes and updates automatically. The provider also derives an effectiveMode value which is used to determine MUI behavior and which images to display. |
 | **UserContext** | Holds the logged‑in user’s state (id, name, email, grade, memberships, permissions).  Provided by `UserProvider`, which fetches the user profile on mount via Supabase.  It also listens for auth state changes to reset or update the context. |
 | **OrgListContext** | Fetches and caches the list of all organisations from the `organizations` table at start‑up.  Useful for search and dropdowns. |
 | **OrgContext** | Used on organisation pages to store the currently selected organisation along with memberships, meetings and posts.  Pages inside `stuyactivities/orgs` consume this context rather than repeatedly fetching the same data. |
@@ -260,14 +260,14 @@ To address these problems the team is beginning to incrementally adopt [Radix U
 
 By combining Radix primitives with our own styles, we avoid the heavy weight of a full component library and gain complete control over the look and feel.  The plan is to:
 
-1. **Abstract common patterns** – As our new design system stabilises, wrap frequently used layouts (such as the “block list” used to display organisation posts or members) into reusable components.  These will live in a new `src/components/design-system/` folder and expose props for content rather than direct styling.  This prevents duplicating chunks of CSS and makes it easier to update the design later.
-2. **Parametrise colours and metrics** – To support light mode, all colours and spacing values need to come from a central theme file. Switching the theme then becomes a matter of toggling a set of parameters rather than manually overriding classes.
+1. **Abstract common patterns** – As our new design system stabilises, wrap frequently used layouts (such as the “block list” used to display organization posts or members) into reusable components.  This prevents duplicating chunks of CSS and makes it easier to update the design later. See `components/ui`.
+2. **Parametrise colors and metrics** – To support light mode, all colors and spacing values now come from a central theme file. Switching the theme us a matter of toggling a set of parameters rather than manually overriding classes. See `styles/` and `tailwind.config.js`.
 3. **Gradual migration** – There is no immediate need to remove MUI entirely.  Instead, start by replacing new components with Radix primitives and custom styles.
 
 > [!Tip]
 > Simply put, for existing MUI pages, avoid further deep customisation. When implementing new features, avoid using MUI. You may not know it, but you might just be using a `<Box>` instead of a `<section>`.
 
-This approach gives us the flexibility of building a **bespoke Epsilon design system** without rewriting the entire UI at once.  As you create new components, prefer Radix primitives and place shared styles in the design‑system directory.  When modifying legacy MUI components, document overrides and consider whether moving to a custom primitive would reduce complexity.
+This approach gives us the flexibility of building a **bespoke Epsilon design system** without rewriting the entire UI at once.  As you create new components, prefer Radix primitives and place shared styles in the design‑system directory.  When modifying legacy MUI components, always prioritize migration.
 
 ### Design file
 
@@ -287,7 +287,6 @@ The [Press Kit](https://github.com/willpill/Epsilon-Press-Kit/archive/refs/heads
 * **Responsive design** – We currently use MUI’s `useMediaQuery` hook to adapt layouts. As we phase out of MUI, you are strongly recommended to use Tailwind breakpoint targets.
 * **Semantics** – This is previously something we have not abided by. However, we should now try to adopt semantic HTML elements where possible. For example, we now put the `NavBar` in a `<nav>` element, and put `Post` in an `<article>` element.
 * **Color Accessibility** – Try to ensure that colors have sufficient contrast per WCAG AA guidelines.
-* Why is my theming behavior broken? With MUI, the theme is defined in `ThemeProvider`.  Colors, typography and some component styles (Dialogs, DialogActions) were individually customized. Be sure to migrate these components out.
 
 ### Design Tokens
 > [!Important]
@@ -298,7 +297,7 @@ The [Press Kit](https://github.com/willpill/Epsilon-Press-Kit/archive/refs/heads
 
 ## Forms and inputs
 
-Forms in Epsilon use a mixture of MUI components (e.g. `TextField`, `Select`, `DatePicker`) and custom form inputs in `src/components/ui/forms/`.
+Forms in Epsilon use a mixture of MUI components (e.g. `TextField`, `Select`, `DatePicker`) and custom form inputs in `src/components/ui/forms/`. Prioritize migration.
 
 * Always provide labels, helper text and error states.  MUI text fields support a `helperText` prop for inline hints and a `FormHelperText` component.
 * Validate client‑side when possible, but also handle error messages returned by Supabase in case of server‑side validation failures.
@@ -339,8 +338,8 @@ Production builds are minified and hashed.  Check that you are not referencing f
 
 ## Further reading
 
-* [Supabase](https://supabase.com/docs/reference/javascript/start).
-* [Material UI](https://mui.com/material-ui/customization/theming/)
+* [Supabase](https://supabase.com/docs/reference/javascript/start)
+* [MUI](https://mui.com/material-ui/customization/theming/)
 * [React Router](https://reactrouter.com/en/6.22.0)
-* [Tailwind Syling](https://tailwindcss.com/docs/styling-with-utility-classes)
+* [Tailwind Styling](https://tailwindcss.com/docs/styling-with-utility-classes)
 * [react‑typescript cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
