@@ -63,7 +63,7 @@ The `src/` folder contains all of the TypeScript/React code.  Key directories ar
 | `src/config/` | Configuration such as `constants.ts` (default URLs/keys) and `routes.ts` (declared top‑level paths). |
 | `src/utils/` | Helper functions used across modules: sorting meetings, formatting strings or mapping organisation fields. |
 | `src/styles/` | Global CSS and transition styles.  See `app.css` and `transitions.css` for page transitions and root styling. |
-| `public/` | Static assets served at the root.  This contains images (logos, taglines, icons), fonts, the HTML template (`index.html`) and Netlify redirects (`_redirects`).  Only files in `public/` can be referenced in the HTML template. |
+| `public/` | Static assets served at the root.  This contains images (Epsilon wordmark, medals, symbols, etc.), media, the HTML template (`index.html`) and Netlify redirects (`_redirects`).  Only files in `public/` can be referenced in the HTML template. **Make sure to put new assets in the correct directory!** |
 
 Modules are loaded lazily via `React.lazy` and `Suspense` in `src/modules/index.tsx`.  Routes are declared there so new modules require adding a route and import.  See the existing paths in `src/config/routes.ts` for the allowed StuyActivities sub‑routes.
 
