@@ -4,7 +4,7 @@ use technologies made for large scale projects (such as GraphQL). We are able to
 because the functionality of our services is simple (they are essentially just a frontend for a database), and because we only serve a maximum of
 3000 students at a given time (those who graduate won't use Stuyvesant websites anymore hopefully).
 
-## Changes
+## Changes from StuyActivities
 Using what we learned working on previous projects, we were able to make improvements.
 - you no longer need to write many lines of boilerplate and edit files in multiple different areas to create one small feature
 - everything is now typescript, so making small api changes won't break the whole site, and everyone gets intellisense
