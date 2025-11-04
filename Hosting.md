@@ -49,16 +49,47 @@ If you wish to enable email services, add the following environment variables to
 # Epsilon + Database Self-Hosting
 
 ## Step 1: Initial Supabase Installation
-Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
+Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already.
+
+In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), navigate to your preferred directory and run `git clone --depth 1 https://github.com/supabase/supabase`.
+
+Navigate to `supabase/docker` and rename `.env.example` to `.env`.
+
+Back in your Git Bash terminal, cd to `volumes/functions` and run the following commands (one at a time):
+```
+git init .
+
+git remote add origin https://github.com/stuysu/epsilon-functions.git
+
+git fetch origin
+
+git checkout master --force
+```
+
+Back in your Git Bash terminal, run `cd ../../` and run `docker compose pull`. Then run `docker compose up -d`.
+> [!NOTE]
+> During this part, you should be navigated to the directory `supabase/docker`
 
 ## Step 2A: Supabase Setup
-Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Clone the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+Login to Supabase at http://localhost:8000/ and navigate to the SQL editor page.
 
+Replace everything in the SQL Query with the following, then click Run.
+```sql
+CREATE OR REPLACE FUNCTION public.jwt()
+RETURNS jsonb
+LANGUAGE sql
+STABLE
+AS $$
+  SELECT auth.jwt()::jsonb;
+$$;
+```
+
+On your computer, clone the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
 > [!NOTE]
 > By this point, `supabase/docker/volumes/functions` should be a clone of the [epsilon-functions repository](https://github.com/stuysu/epsilon-functions). This means that if you cd to this path in a git bash terminal, you should be able to run `git pull`.
 
 ## Step 2B: Google Authentication Setup
-If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `\supabase\docker` and add the following under the `environment:` section (at line 101):
+If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `\supabase\docker` and add the following under the `environment:` section (at line 111):
 ```
       # Enable Google login
       GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${ENABLE_GOOGLE_SIGNUP}
@@ -77,6 +108,10 @@ GOOGLE_CLIENT_ID=<YOUR CLIENT ID>
 GOOGLE_CLIENT_SECRET=<YOUR CLIENT SECRET>
 AUTH_REDIRECT=http://localhost:8000/auth/v1/callback
 ```
+
+Restart Supabase by running `docker compose down` followed by `docker compose up -d` in the Git Bash terminal.
+> [!NOTE]
+> During this part, you should be navigated to the directory `supabase/docker`
 
 Next, in your local Supabase instance (https://localhost:8000 if using default settings) go to the `Table Editor` section, click on the `Users` section, and click on the green `Insert` button, then `Insert row`. Add your information, and in the `Email` section, add whatever email you wish to log in with. 
 
