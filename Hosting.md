@@ -1,4 +1,4 @@
-# Hosting
+# Remote Hosting
 
 > [!NOTE]
 > You can find the self-hosting guide [here](https://github.com/stuysu/epsilon/wiki/Hosting#epsilon--database-self-hosting)
