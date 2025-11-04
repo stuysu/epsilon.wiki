@@ -1,6 +1,6 @@
 # Hosting
 
-**⚠️A more up-to-date version of this guide is available [here](https://github.com/stuysu/epsilon/wiki/Hosting#epsilon--database-self-hosting-for-windows-users) ⚠️**
+**⚠️A more up-to-date version of this guide is available [here](https://github.com/stuysu/epsilon/wiki/Hosting#epsilon--database-self-hosting-updated-guide) ⚠️**
 
 You should probably read through this tutorial first because it teaches you how supabase works locally
 - https://supabase.com/docs/guides/self-hosting/docker
