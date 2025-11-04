@@ -1,38 +1,27 @@
 # Hosting
 
-## ⚠️A more up-to-date version of this guide is available [here](https://github.com/stuysu/epsilon/wiki/Hosting#epsilon--database-self-hosting-updated-guide) ⚠️
+> [!NOTE]
+> You can find the self-hosting guide [here](https://github.com/stuysu/epsilon/wiki/Hosting#epsilon--database-self-hosting)
 
-You should probably read through this tutorial first because it teaches you how supabase works locally
-- https://supabase.com/docs/guides/self-hosting/docker
+[Supabase](https://supabase.com/docs/guides/self-hosting/docker) works the same locally and on the digital ocean server because we use docker to self-host our database.
+> [!TIP]
+> Recommended skills: docker containers, docker compose, volumes, etc.
 
-It works the same locally and on the digital ocean server because we use docker, which you should be familiar with as well. It is probably appropriate to note here that you should familiarize yourself with docker containers, docker compose, volumes, etc.
+We host our frontend on Netlify, there is automatic deployment with some environment variables so you probably don't ever need to touch that unless you want to add environment variables to the frontend.
 
-Also, if you're running windows, do yourself a service and download WSL (windows linux subsystem), which allows you to run a linux operating system within your windows. It is extremely easy to set up and won't interfere with your computer at all (it is essentially just a terminal). 
+The backend is hosted on a DigitalOcean (DO) server, using the same Docker containers you would host locally (see next sections), but on a remote server.
 
-We host our frontend on netlify, there is automatic deployment with some environment variables so you probably don't ever need to touch that unless you want to add environment variables to the frontend.
+On the DO server, Supabase is stored at `/srv/supabase/supabase` (slash in front of it because it is based on the root directory). 
 
-The backend is hosted on a DigitalOcean server, using the same Docker containers you would host locally (see next sections), but on the remote server. 
+**Starting Supabase:** CD into the folder called docker and run `docker compose up -d`. -d meaning detached or else it will run in the current terminal. It will create a bunch of containers. If all goes well, you can access Supabase at "https://base.stuysu.org/".
 
-On the DO server, Supabase is stored at `/srv/supabase/supabase` (slash infront of it because it is based on the root directory). 
+**Stopping Supabase:** If you want to stop it, type `docker compose down`.
 
-Then, you cd into the folder called docker and run `docker compose up -d`. -d meaning detached or else it will run in the current terminal. 
-
-It will create a bunch of containers and that's basically it, you can access it at "https://base.stuysu.org/". If you want to stop it to close it or so you can restart the process, you type `docker compose down`. And that's it! Everything else is taken care of.
-
-Edge functions are stored at `/srv/supabase/supabase/docker/volumes/functions`. The functions directory is a git repo that is an up to date version of the edge functions repository. We have an HTTP webhook server located at `/srv/webhook-updater` that listens for webhook push events sent from github and if it gets anything, it runs `git pull` in the functions repo. This was set up using [this](https://www.digitalocean.com/community/tutorials/how-to-use-node-js-and-github-webhooks-to-keep-remote-projects-in-sync) tutorial.
+Edge functions are stored at `/srv/supabase/supabase/docker/volumes/functions`. The functions directory is a git repo that is an up to date version of the edge functions repository. We have an HTTP webhook server located at `/srv/webhook-updater` that listens for webhook push events sent from github and if it gets anything, it runs `git pull` in the functions repo. This was set up using [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-use-node-js-and-github-webhooks-to-keep-remote-projects-in-sync).
 
 ## Docker compose and .env
 
 Before you run supabase, you'll also have to set up some environment variables and edit the docker-compose file. There will be instructions in the [epsilon-database](https://github.com/stuysu/epsilon-database) repo as to what environment variables you need. In addition to setting these environment variables in the .env file, you need to pass them into docker-compose.yml. docker-compose.yml contains the instructions to set up the docker containers for all services. For example, if you create a variable called API_KEY=BANANA in the .env file, you need to add it to the environment variables underneath supabase-edge-functions if you want that environment variable to be available when working with edge functions.
-
-## Local Hosting
-
-If you want to run it locally, you need to essentially set up the environment and docker containers the same exact way (the beauty of docker, it's the same on every computer).
-
-If you didn't listen to the wiki and skipped through the very first link mentioned, I'm here to remind you again, because that is exactly how supabase is set up locally, in production, everywhere.
-https://supabase.com/docs/guides/self-hosting/docker
-
-Follow these steps. Adjust the environment and docker compose file accordingly. In addition, make sure to add the epsilon-functions repository as the remote inside of `docker/volumes/functions` so that your edge functions folder can act as a local repo for the epsilon-functions edge function repository.
 
 ### Updating
 To update your Supabase instance, first take a backup of the instance (i.e. copy the `docker` folder), then `git stash` your changes (i.e. config variables), and run `git pull` to update to the latest commit. `git stash apply` to re-apply your changes, fix any merge conflicts.
@@ -55,15 +44,18 @@ If you wish to enable email services, add the following environment variables to
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
 ```
 
-# Epsilon + Database Self-Hosting (Updated Guide)
+# Epsilon + Database Self-Hosting
 
 ## Step 1: Initial Supabase Installation
 Install [Visual Studio Code](https://code.visualstudio.com/), [Git Bash](https://git-scm.com/), and [Docker Desktop](https://www.docker.com/products/docker-desktop/) if you haven't already. In a Git Bash terminal (which can be opened in a specific folder by right-clicking the folder and selecting "Open Git Bash here"), follow the instructions under the "General" tab of [the supabase docs](https://supabase.com/docs/guides/self-hosting/docker).
 
 ## Step 2A: Supabase Setup
-Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Make a copy of the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+Following the above Supabase guide, login to Supabase at http://localhost:8000/ and navigate to the SQL editor page. Clone the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
 
-## Step 2B: Google Authentication Setup (Optional)
+> [!NOTE]
+> By this point, `supabase/docker/volumes/functions` should be a clone of the [epsilon-functions repository](https://github.com/stuysu/epsilon-functions). This means that if you cd to this path in a git bash terminal, you should be able to run `git pull`.
+
+## Step 2B: Google Authentication Setup
 If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `\supabase\docker` and add the following under the `environment:` section (at line 101):
 ```
       # Enable Google login
@@ -73,7 +65,7 @@ If you wish to enable Google Authentication so you can login with Google to your
       GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: ${AUTH_REDIRECT}
 ```
 
-Before you proceed, you'll need to create a google client ID and secret. To do so, head to https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid and follow the instructions under the `Get your Google API client ID`. For `Authorized Javascript origins` use `http://localhost:3000` and for `Authorized redirect URLs` use `http://localhost:8000/auth/v1/callback`. The google client ID and secret are listed in the `Client secrets` section.
+You'll also need to create a google client ID and secret. To do so, head to https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid and follow the instructions under the `Get your Google API client ID`. For `Authorized Javascript origins` use `http://localhost:3000` and for `Authorized redirect URLs` use `http://localhost:8000/auth/v1/callback`. The google client ID and secret are listed in the `Client secrets` section.
 
 Then, in the `.env` file in `\supabase\docker` add the following at the very bottom, replacing `<YOUR CLIENT ID>` and `<YOUR CLIENT SECRET>` with the ones you got just now:
 ```
