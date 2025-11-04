@@ -23,10 +23,12 @@ Edge functions are stored at `/srv/supabase/supabase/docker/volumes/functions`. 
 
 Before you run supabase, you'll also have to set up some environment variables and edit the docker-compose file. There will be instructions in the [epsilon-database](https://github.com/stuysu/epsilon-database) repo as to what environment variables you need. In addition to setting these environment variables in the .env file, you need to pass them into docker-compose.yml. docker-compose.yml contains the instructions to set up the docker containers for all services. For example, if you create a variable called API_KEY=BANANA in the .env file, you need to add it to the environment variables underneath supabase-edge-functions if you want that environment variable to be available when working with edge functions.
 
-### Updating
+## Updating
 To update your Supabase instance, first take a backup of the instance (i.e. copy the `docker` folder), then `git stash` your changes (i.e. config variables), and run `git pull` to update to the latest commit. `git stash apply` to re-apply your changes, fix any merge conflicts.
 
 Run a diff between `.env` and `.env.example` to ensure that no environment variables are missing.
+
+To update edge functions, navigate to `supabase/docker/volumes/functions` in a git bash terminal and run `git pull`
 
 Then run `docker compose up -d` once more.
 
