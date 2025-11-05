@@ -55,7 +55,7 @@ In a Git Bash terminal (which can be opened in a specific folder by right-clicki
 
 Navigate to `supabase/docker` and rename `.env.example` to `.env`.
 
-Back in your Git Bash terminal, run `git clone https://github.com/stuysu/epsilon-functions volumes/functions`
+Back in your Git Bash terminal, cd to `supabase/docker` and run `git clone https://github.com/stuysu/epsilon-functions volumes/functions`
 
 Then run `docker compose pull` followed by `docker compose up -d`.
 
