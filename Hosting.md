@@ -55,9 +55,20 @@ In a Git Bash terminal (which can be opened in a specific folder by right-clicki
 
 Navigate to `supabase/docker` and rename `.env.example` to `.env`.
 
-Back in your Git Bash terminal, cd to `supabase/docker` and run `git clone https://github.com/stuysu/epsilon-functions volumes/functions`
+Back in your Git Bash terminal, cd to `volumes/functions` and run the following commands (one at a time):
+```
+git init .
 
-Then run `docker compose pull` followed by `docker compose up -d`.
+git remote add origin https://github.com/stuysu/epsilon-functions.git
+
+git fetch origin
+
+git checkout master --force
+```
+
+Run `cd ../../` and run `docker compose pull`. Then run `docker compose up -d` to start up the database.
+> [!NOTE]
+> During this part, you should be navigated to the directory `supabase/docker`
 
 ## Step 2A: Supabase Setup
 Login to Supabase at http://localhost:8000/ and navigate to the SQL editor page.
