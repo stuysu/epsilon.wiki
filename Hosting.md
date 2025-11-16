@@ -55,6 +55,10 @@ In a Git Bash terminal (which can be opened in a specific folder by right-clicki
 
 Navigate to `supabase/docker` and rename `.env.example` to `.env`.
 
+> [!TIP]
+> For accessing your local Supabase instance, the default username is `supabase` and the password is `this_password_is_insecure_and_should_be_updated`
+> If you want to change this **and you haven't started the database yet for the first time**, edit the `DASHBOARD_PASSWORD` field in the `.env` file you renamed.
+
 Back in your Git Bash terminal, cd to `volumes/functions` and run the following commands (one at a time):
 ```
 git init .
@@ -116,9 +120,6 @@ Restart Supabase by running `docker compose restart` in the Git Bash terminal.
 Next, in your local Supabase instance (https://localhost:8000 if using default settings) go to the `Table Editor` section, click on the `users` table, and click on the green `Insert` button, then `Insert row`. Add `first_name` and `last_name`, and in the `Email` section, add whatever email you wish to log in with. 
 
 **To get Epsilon admin access:** Add yourself as `ADMIN` in the `permissions` table, adding your corresponding `user_id`
-
-> [!TIP]
-> For accessing your local Supabase instance, the default username is `supabase` and the password is `this_password_is_insecure_and_should_be_updated`
 
 ## Step 3: Linking Epsilon to Supabase
 Open your copy of the [Epsilon repository](https://github.com/stuysu/epsilon) in VSCode and go to the Run and Debug tab. Click on `create a launch.json file` above the `JavaScript Debug Terminal` button and select Node.js as the debugger. Click on `Add Configuration...` in the bottom right and select `{}  Node.js: Launch via npm`. Replace the code with the following:
