@@ -88,7 +88,7 @@ AS $$
 $$;
 ```
 
-On your computer, clone the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
+In a different directory (e.g. Downloads), clone the [epsilon-database repository](https://github.com/stuysu/epsilon-database) and cd to it in a Git Bash terminal. Run `cat 0*.sql` and copy the output. Going back to the SQL editor page, replace everything in the SQL Query with what you just copied and click Run.
 > [!NOTE]
 > By this point, `supabase/docker/volumes/functions` should be a clone of the [epsilon-functions repository](https://github.com/stuysu/epsilon-functions). This means that if you cd to this path in a git bash terminal, you should be able to run `git pull`.
 
