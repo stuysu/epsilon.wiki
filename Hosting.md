@@ -117,7 +117,7 @@ Restart Supabase by running `docker compose restart` in the Git Bash terminal.
 > [!NOTE]
 > During this part, you should be navigated to the directory `supabase/docker`
 
-Next, in your local Supabase instance (https://localhost:8000 if using default settings) go to the `Table Editor` section, click on the `users` table, and click on the green `Insert` button, then `Insert row`. Add `first_name` and `last_name`, and in the `Email` section, add whatever email you wish to log in with. 
+Next, in your local Supabase instance (http://localhost:8000 if using default settings) go to the `Table Editor` section, click on the `users` table, and click on the green `Insert` button, then `Insert row`. Add `first_name` and `last_name`, and in the `Email` section, add whatever email you wish to log in with. 
 
 **To get Epsilon admin access:** Add yourself as `ADMIN` in the `permissions` table, adding your corresponding `user_id`
 
