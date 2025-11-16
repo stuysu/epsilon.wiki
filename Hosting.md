@@ -93,7 +93,7 @@ In a different directory that is not in `supabase` (e.g. Downloads), clone the [
 > By this point, `supabase/docker/volumes/functions` should be a clone of the [epsilon-functions repository](https://github.com/stuysu/epsilon-functions). This means that if you cd to this path in a git bash terminal, you should be able to run `git pull`.
 
 ## Step 2B: Google Authentication Setup
-If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `/supabase/docker` and add the following under the `environment:` section (at line 111):
+If you wish to enable Google Authentication so you can login with Google to your local version of Epsilon, open the `docker-compose.yml` file in `/supabase/docker` and add the following under the `environment:` section (around line 114):
 ```
       # Enable Google login
       GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${ENABLE_GOOGLE_SIGNUP}
