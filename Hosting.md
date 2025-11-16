@@ -72,7 +72,7 @@ git checkout master --force
 
 Run `cd ../../` and run `docker compose pull`. Then run `docker compose up -d` to start up the database.
 > [!WARNING]
-> During this part, you should be navigated to the directory `supabase/docker` and have Docker Desktop running (not paused or stopped)
+> During this part, you should be navigated to the directory `supabase/docker` and have Docker Desktop/Docker Engine running (not paused or stopped)
 
 ## Step 2A: Supabase Setup
 Login to Supabase at http://localhost:8000/ and navigate to the SQL editor page.
