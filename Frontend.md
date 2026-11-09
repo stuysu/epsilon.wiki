@@ -5,7 +5,7 @@ This wiki is intended to help new contributors understand how Epsilon is organiz
 
 ## Overview
 
-The Epsilon frontend is a TypeScript + React application built with [Create React App](https://create-react-app.dev/) and deployed to Netlify. It serves as the primary interface for several services such as **StuyActivities**, **Calendar**, **Opportunities** (in development), and other modules. Epsilon is designed with the mission of expansibility.
+The Epsilon frontend is a TypeScript + React application built with ~~[Create React App](https://create-react-app.dev/)~~ [Vite](https://vite.dev/) and deployed to Netlify. It serves as the primary interface for several services such as **StuyActivities**, **Calendar**, **Opportunities**, and other modules. Epsilon is designed with the mission of expansibility.
 
 At a high level the application is split into **assets**, **shared UI components**, **modules** (with each module having their own pages and unique components), and **context providers**. Contexts wrap the React component tree and provide global state (e.g. the logged‑in user, organization list, and theme). The contexts talk to the Supabase client which in turn communicates with a hosted PostgreSQL database.
 
